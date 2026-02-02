@@ -1,9 +1,10 @@
-Rapport d'activité - Groupe B (Jour 1)
+# Rapport d'activité - Groupe B (Jour 1)
 
 Date : 2 Février 2026
 
 Auteurs : Groupe B
-📅 Planning de la journée
+
+## Planning de la journée
 
     08h30 - 09h00 : Présentation des consignes.
 
@@ -17,8 +18,7 @@ Auteurs : Groupe B
 
     15h00 - 17h30 : Initialisation du développement (Stack Web) et configuration matériel.
 
-☀️ Matinée
-Présentation des consignes pour le projet
+## Présentation des consignes pour le projet
 
 L'ensemble du groupe a assisté à la présentation de Mme Vroman afin d'appréhender les objectifs, les contraintes techniques et les livrables attendus pour ce projet.
 Mise en place des outils de gestion de projet
@@ -29,7 +29,7 @@ Initialisation des environnements collaboratifs :
 
     Discord/Trello : Mise en place du suivi des tâches et de la communication interne.
 
-🛠️ Infrastructure Réseau
+## Infrastructure Réseau
 Conception du schéma réseau logique et plan d'adressage
 
 Une équipe dédiée a travaillé sur l'architecture logique afin de garantir une segmentation robuste du réseau :
@@ -46,7 +46,7 @@ Setup serveurs/routeurs/switchs
 
     Configuration de base des équipements Cisco (Hostname, mot de passe Enable, configuration des interfaces).
 
-💻 Développement Web (Stack)
+## Développement Web (Stack)
 
 Le projet utilise une architecture Inertia.js, liant un backend robuste à un frontend moderne :
 Composants clés :
