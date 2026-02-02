@@ -61,7 +61,7 @@
 
 ## Authentification
 
-### **Laravel Breeze / Sanctum**
+### **Laravel Fortify**
 
 **Pourquoi ce choix ?**
 - **Solution native Laravel** : Authentification intégrée, maintenue par l'équipe Laravel
