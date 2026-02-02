@@ -48,7 +48,7 @@ de rendre des comptes sur sa partie lors des réunions matinales.
 globale).
 - **Assistants Coordinateurs** : Justin et Arnaud.
 - **Gestionnaire du temps (Time Keeper global)** : Alexis.
-- **Responsable TimeSheet (Vérification Clockify)** : Edward.
+- **Responsable TimeSheet (Vérification Clockify)** : Antoine et Alexis.
 - **Responsable Suivi (États des lieux journaliers)** : Edward.
 - **Responsable "Photos" (Souvenirs & Rapport)** : Nathan C. et Nathan L.
 - **Porte-parole du groupe** : Cyril.
