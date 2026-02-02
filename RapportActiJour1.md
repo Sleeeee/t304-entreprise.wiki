@@ -25,12 +25,13 @@ Mise en place des outils de gestion de projet
 
 Initialisation des environnements collaboratifs :
 
-    GitHub/GitLab : Création du dépôt pour le code source et la documentation.
+    GitHub : Création du dépôt pour le code source et la documentation.
 
-    Discord/Trello : Mise en place du suivi des tâches et de la communication interne.
+    Discord/Clockify : Mise en place du suivi des tâches et de la communication interne.
 
 ## Infrastructure Réseau
-Conception du schéma réseau logique et plan d'adressage
+Conception du schéma réseau logique et plan d'adressage : 
+
 
 Une équipe dédiée a travaillé sur l'architecture logique afin de garantir une segmentation robuste du réseau :
 
