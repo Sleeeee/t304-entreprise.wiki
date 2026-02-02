@@ -31,6 +31,7 @@ Initialisation des environnements collaboratifs :
 
 ## Infrastructure Réseau
 Conception du schéma réseau logique et plan d'adressage : 
+<img width="1920" alt="fossflow-export-2026-02-02T15_59_22 532Z" src="https://github.com/user-attachments/assets/b6ba8c52-73da-426c-99f9-13890143d6ce" />
 
 
 Une équipe dédiée a travaillé sur l'architecture logique afin de garantir une segmentation robuste du réseau :
