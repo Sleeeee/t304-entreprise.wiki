@@ -74,7 +74,7 @@ La DMZ héberge les services exposés ou semi-exposés, isolés du réseau inter
 | **DB-E** | `10.129.10.31` | **Base de données externe** - Base de données accessible depuis l'extérieur (services publics) |
 | **RODC** | `10.129.10.41` | **Read-Only Domain Controller** - Contrôleur de domaine en lecture seule pour authentification sécurisée |
 
-> ⚠️ **Note de sécurité** : La DMZ agit comme une zone tampon entre Internet et le réseau interne, minimisant les risques en cas de compromission d'un service exposé.
+> **Note de sécurité** : La DMZ agit comme une zone tampon entre Internet et le réseau interne, minimisant les risques en cas de compromission d'un service exposé.
 
 ---
 
@@ -82,7 +82,7 @@ La DMZ héberge les services exposés ou semi-exposés, isolés du réseau inter
 
 Le réseau est organisé en **six segments départementaux** identifiés par code couleur. Chaque segment dispose de deux machines pour assurer la redondance.
 
-### 1. Segment Marketing 🔵
+### 1. Segment Marketing 
 **Sous-réseau** : `10.130.100.0/24`
 
 | Machine | Adresse IP |
@@ -90,7 +90,7 @@ Le réseau est organisé en **six segments départementaux** identifiés par cod
 | **MK-01** | `10.130.100.101` |
 | **MK-02** | `10.130.100.102` |
 
-### 2. Segment Développement 🔴
+### 2. Segment Développement 
 **Sous-réseau** : `10.130.110.0/24`
 
 | Machine | Adresse IP |
@@ -98,7 +98,7 @@ Le réseau est organisé en **six segments départementaux** identifiés par cod
 | **DV-01** | `10.130.110.101` |
 | **DV-02** | `10.130.110.102` |
 
-### 3. Segment Administration 🟡
+### 3. Segment Administration 
 **Sous-réseau** : `10.130.120.0/24`
 
 | Machine | Adresse IP |
@@ -106,7 +106,7 @@ Le réseau est organisé en **six segments départementaux** identifiés par cod
 | **AD-01** | `10.130.120.101` |
 | **AD-02** | `10.130.120.102` |
 
-### 4. Segment Formateur 🟢
+### 4. Segment Formateur 
 **Sous-réseau** : `10.128.130.0/24`
 
 | Machine | Adresse IP |
@@ -114,7 +114,7 @@ Le réseau est organisé en **six segments départementaux** identifiés par cod
 | **FR-01** | `10.130.130.101` |
 | **FR-02** | `10.130.130.102` |
 
-### 5. Segment Comptable 🟢
+### 5. Segment Comptable 
 **Sous-réseau** : `10.130.140.0/24`
 
 | Machine | Adresse IP |
@@ -122,7 +122,7 @@ Le réseau est organisé en **six segments départementaux** identifiés par cod
 | **CO-01** | `10.130.140.101` |
 | **CO-02** | `10.130.140.102` |
 
-### 6. Segment Guest/Invités 🟣
+### 6. Segment Guest/Invités 
 **Sous-réseau** : `10.130.150.0/24`
 
 | Machine | Adresse IP |
@@ -130,7 +130,7 @@ Le réseau est organisé en **six segments départementaux** identifiés par cod
 | **GU-01** | `10.130.150.101` |
 | **GU-02** | `10.130.150.102` |
 
-> 🔒 **Politique de sécurité** : Le segment Guest dispose de restrictions d'accès renforcées pour protéger le réseau interne.
+> **Politique de sécurité** : Le segment Guest dispose de restrictions d'accès renforcées pour protéger le réseau interne.
 
 ---
 
@@ -138,7 +138,7 @@ Le réseau est organisé en **six segments départementaux** identifiés par cod
 
 Cette zone héberge les serveurs de production et applicatifs organisés par fonction.
 
-### Serveurs de Base de Données 🟢
+### Serveurs de Base de Données 
 **Sous-réseau** : `10.128.40.0/24`
 
 | Serveur | Adresse IP |
@@ -146,7 +146,7 @@ Cette zone héberge les serveurs de production et applicatifs organisés par fon
 | **DB-01** | `10.128.40.1` |
 | **DB-02** | `10.128.40.2` |
 
-###- Serveurs Mixtes 🟠
+###- Serveurs Mixtes 
 **Sous-réseau** : `10.128.50.0/24`
 
 | Serveur | Adresse IP | Type |
@@ -154,7 +154,7 @@ Cette zone héberge les serveurs de production et applicatifs organisés par fon
 | **LK-01** | `10.128.50.1` | Serveur applicatif |
 | **NM-01** | `10.128.50.11` | Serveur infrastructure |
 
-### Serveurs Hyperviseur 🟣
+### Serveurs Hyperviseur 
 **Sous-réseau** : `10.128.10.0/24`
 
 | Serveur | Adresse IP |
@@ -162,13 +162,13 @@ Cette zone héberge les serveurs de production et applicatifs organisés par fon
 | **HP-01** | `10.128.10.1` |
 | **HP-02** | `10.128.10.2` |
 
-### Contrôleurs de Domaine 🔵
+### Contrôleurs de Domaine 
 | Serveur | Adresse IP |
 |---------|------------|
 | **AD-01** | `10.128.20.11` |
 | **AD-02** | `10.128.20.12` |
 
-### Serveurs Web 🔵
+### Serveurs Web 
 **Sous-réseau** : `10.128.20.0/24`
 
 | Serveur | Adresse IP |
@@ -192,10 +192,10 @@ Le réseau est divisé en plusieurs **zones de confiance** :
 | **Applicative** | `10.128.20-60.0/24` | Services de production |
 
 #### Avantages de la segmentation :
-- ✅ Isolation des flux par VLAN
-- ✅ Application de politiques de sécurité spécifiques par zone
-- ✅ Limitation de la propagation des menaces
-- ✅ Contrôle d'accès granulaire
+- Isolation des flux par VLAN
+- Application de politiques de sécurité spécifiques par zone
+- Limitation de la propagation des menaces
+- Contrôle d'accès granulaire
 
 ### Points de Contrôle
 
