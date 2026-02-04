@@ -257,7 +257,30 @@ User Zone
 
 ## Table d'adressage
 
-| Device name | Vlan | adresse ip | hyperviseur |
-| ----------- | ---- | ---------- | ----------- |
-
-Default Gateway : 10.128.0.254
+| Device name | interface                 | adresse ip      | masque | destinataire |
+| ----------- | ------------------------- | --------------- | ------ | ------------ |
+| RT-01       | F0/0                      | 193.190.65.84   | /28    |              |
+| RT-01       | F0/1                      | 10.255.255.254  | /24    | FW-01        |
+| FW-01       | LAN1                      | 10.255.255.253  | /24    | RT-01        |
+| FW-01       | LAN2                      | 10.255.254.254  | /24    | L3-01        |
+| FW-01       | LAN3                      | TRUNK           |        | HP-02        |
+| FW-01       | VLANs DMZ                 | 10.129.VID.254  | /24    |              |
+| FW-01       | OPNVPN                    | 10.192.110.1    | /24    | VPN,VLAN DEV |
+| L3-01       | F0/1                      | 10.255.254.253  | /24    | FW-01        |
+| L3-01       | F0/2                      | TRUNK           |        | L2-01        |
+| L3-01       | F0/3                      | TRUNK           |        | L2-02        |
+| L3-01       | F0/4                      | 10.255.253.254  | /24    | HP-01/FW-02  |
+| L3-01       | F0/23                     | ACCESS VLAN 310 |        | HP-02        |
+| L3-01       | F0/24                     | ACCESS VLAN 310 |        | HP-01        |
+| L3-01       | VLAN 310                  | 10.131.10.254   | /24    |              |
+| L3-01       | VLAN User Zone            | 10.130.VID.254  | /24    |              |
+| L2-01       | VLAN 10                   | 10.130.10.1     | /24    |              |
+| L2-01       | F0/24                     | ACCESS VLAN 100 |        |              |
+| L2-02       | VLAN 10                   | 10.130.10.2     | /24    |              |
+| HP-01       | nic0                      | 10.131.10.1     | /24    | L3-01        |
+| HP-01       | nic3                      | TRUNK           |        | L3-01        |
+| HP-01       | machine des VLANs Trusted | 10.128.ID.xx    | /24    |              |
+| HP-02       | nic0                      | 10.131.10.2     | /24    | L3-01        |
+| HP-02       | nic3                      | TRUNK           |        | FW-01        |
+| HP-02       | machine des VLANs Trusted | 10.128.ID.xx    | /24    |              |
+| HP-02       | Default Gateway           | 10.128.0.254    |        |              |
