@@ -286,7 +286,7 @@ User Zone
 |             | nic3                      | TRUNK           |        | L3-01          |
 |             | machine des VLANs Trusted | 10.128.ID.xx    | /24    |                |
 | ----------- | ------------------------- | --------------- | ------ | ------------   |
-| HP-02       | nic0                      | 10.131.10.2     | /24    | L3-01          |
-|             | nic3                      | TRUNK           |        | FW-01          |
+| HP-02       | eno0                      | 10.131.10.2     | /24    | L3-01          |
+|             | eno3                      | TRUNK           |        | FW-01          |
 |             | machine des VLANs Trusted | 10.128.ID.xx    | /24    |                |
 |             | Default Gateway           | 10.128.0.254    |        |                |
