@@ -1,7 +1,7 @@
 # Réseau d'entreprise
 
-- Nom de domain interne: ```bardelingo.lab```
-- Nom de domain externe: ```bardelingo.be```
+- Nom de domain interne: `bardelingo.lab`
+- Nom de domain externe: `bardelingo.be`
 
 ## Réseau :
 
@@ -15,9 +15,16 @@ Cette topologie représente l'architecture réseau complète d'une infrastructur
 
 <img width="1051" height="577" alt="TopologieLogique" src="https://github.com/user-attachments/assets/d437114b-77c0-47bb-91b5-3773083daaef" />
 
+## Topologie physique
+
+Cette topologie représente le déploiement physique de l'infrastructure réseau, montrant les équipements matériels réels (routeurs, pare-feu, switchs L2/L3, hyperviseurs) et leurs interconnexions. Elle illustre comment les zones logiques sont reliées via les dispositifs de routage et de commutation, avec les liaisons physiques entre les deux sites de l'entreprise.
+
+<img width="1051" height="577" alt="TopologiePhysique" src="topoPhysique.png" />
+
 ---
 
 ## ZONE :
+
 - **User Zone**
 
 - **Hyperviseur Zone**
@@ -32,15 +39,15 @@ Cette topologie représente l'architecture réseau complète d'une infrastructur
 
 - **Gateway** -> 10.129.VlanId.254
 
-| Name       | VlanId | Description    |
-| :--------- | :----- | :------------: |
-| MGM        | 10     | Management     |
-| MARKET     | 100    | Marketing      |
-| DEV        | 110    | Developpeur    |
-| ADMIN      | 120    | Administrateur |
-| FORMATEUR  | 130    | Formateur      |
-| COMPTABLE  | 140    | Comptable      |
-| GUEST      | 150    | Invité         |
+| Name      | VlanId |  Description   |
+| :-------- | :----- | :------------: |
+| MGM       | 10     |   Management   |
+| MARKET    | 100    |   Marketing    |
+| DEV       | 110    |  Developpeur   |
+| ADMIN     | 120    | Administrateur |
+| FORMATEUR | 130    |   Formateur    |
+| COMPTABLE | 140    |   Comptable    |
+| GUEST     | 150    |     Invité     |
 
 ### Hyperviseur Zone :
 
@@ -48,9 +55,9 @@ Cette topologie représente l'architecture réseau complète d'une infrastructur
 
 - **Gateway** -> 10.131.10.254
 
-| Name       | VlanId | Description    |
-| :--------- | :----- | :------------: |
-| HYP        | 310    | Management     |
+| Name | VlanId | Description |
+| :--- | :----- | :---------: |
+| HYP  | 310    | Management  |
 
 ### Trusted Zone :
 
@@ -58,11 +65,11 @@ Cette topologie représente l'architecture réseau complète d'une infrastructur
 
 - **Gateway** -> 10.128.VlandId.254
 
-| Name       | VlanId | Description    |
-| :--------- | :----- | :------------: |
-| SERVER     | 20     | Serveur        |
-| MONITORING | 30     | Sureveillance  |
-| JUMP       | 40     | Ski Jump       |
+| Name       | VlanId |  Description  |
+| :--------- | :----- | :-----------: |
+| SERVER     | 20     |    Serveur    |
+| MONITORING | 30     | Sureveillance |
+| JUMP       | 40     |   Ski Jump    |
 
 ### DMZ :
 
@@ -70,44 +77,43 @@ Cette topologie représente l'architecture réseau complète d'une infrastructur
 
 - **Gateway** -> 10.129.**10**.254
 
-Il n'y a pas de vlan dans la DMZ, c'est un seul subnet (*C'est la faute a Mathéo*)
-
+Il n'y a pas de vlan dans la DMZ, c'est un seul subnet (_C'est la faute a Mathéo_)
 
 ## Table d'adressage
 
-| Device name | interface                 | adresse ip       | masque | destinataire   |
+| Device name | interface                 |       adresse ip | masque | destinataire   |
 | :---------- | :------------------------ | ---------------: | :----- | :------------- |
-| RT-01       | F0/0                      | `193.190.65.84`  | /28    |                |
+| RT-01       | F0/0                      |  `193.190.65.84` | /28    |                |
 |             | F0/1                      | `10.255.255.254` | /24    | FW-01          |
-| ----------- | ------------------------- | ---------------  | ------ | ------------   |
+| ----------- | ------------------------- |  --------------- | ------ | ------------   |
 | FW-01       | LAN1                      | `10.255.255.253` | /24    | RT-01          |
 |             | LAN2                      | `10.255.254.254` | /24    | L3-01          |
-|             | LAN3                      | TRUNK            |        | HP-02          |
+|             | LAN3                      |            TRUNK |        | HP-02          |
 |             | VLANs DMZ                 | `10.129.VID.254` | /24    |                |
-|             | OpenVPN                   | `10.192.110.1`   | /24    | VPN / VLAN DEV |
-| ----------- | ------------------------- | ---------------  | ------ | ------------   |
+|             | OpenVPN                   |   `10.192.110.1` | /24    | VPN / VLAN DEV |
+| ----------- | ------------------------- |  --------------- | ------ | ------------   |
 | L3-01       | F0/1                      | `10.255.254.253` | /24    | FW-01          |
-|             | F0/2                      | TRUNK            |        | L2-01          |
-|             | F0/3                      | TRUNK            |        | L2-02          |
+|             | F0/2                      |            TRUNK |        | L2-01          |
+|             | F0/3                      |            TRUNK |        | L2-02          |
 |             | F0/4                      | `10.255.253.254` | /24    | HP-01 / FW-02  |
-|             | F0/23                     | ACCESS VLAN 310  |        | HP-02          |
-|             | F0/24                     | ACCESS VLAN 310  |        | HP-01          |
-|             | VLAN 310                  | `10.131.10.254`  | /24    |                |
+|             | F0/23                     |  ACCESS VLAN 310 |        | HP-02          |
+|             | F0/24                     |  ACCESS VLAN 310 |        | HP-01          |
+|             | VLAN 310                  |  `10.131.10.254` | /24    |                |
 |             | VLAN User Zone            | `10.130.VID.254` | /24    |                |
-| ----------- | ------------------------- | ---------------  | ------ | ------------   |
-| L2-01       | VLAN 10                   | `10.130.10.1`    | /24    |                |
-|             | F0/24                     | ACCESS VLAN 100  |        |                |
-| ----------- | ------------------------- | ---------------  | ------ | ------------   |
-| L2-02       | VLAN 10                   | `10.130.10.2`    | /24    |                |
-| ----------- | ------------------------- | ---------------  | ------ | ------------   |
-| HP-01       | nic0                      | `10.131.10.1`    | /24    | L3-01          |
-|             | nic3                      | TRUNK            |        | L3-01          |
-|             | machine des VLANs Trusted | `10.128.ID.xx`   | /24    |                |
-| ----------- | ------------------------- | ---------------  | ------ | ------------   |
-| HP-02       | eno0                      | `10.131.10.2`    | /24    | L3-01          |
-|             | eno3                      | TRUNK            |        | FW-01          |
-|             | machine des VLANs Trusted | `10.128.ID.xx`   | /24    |                |
-|             | Default Gateway           | `10.128.0.254`   |        |                |
+| ----------- | ------------------------- |  --------------- | ------ | ------------   |
+| L2-01       | VLAN 10                   |    `10.130.10.1` | /24    |                |
+|             | F0/24                     |  ACCESS VLAN 100 |        |                |
+| ----------- | ------------------------- |  --------------- | ------ | ------------   |
+| L2-02       | VLAN 10                   |    `10.130.10.2` | /24    |                |
+| ----------- | ------------------------- |  --------------- | ------ | ------------   |
+| HP-01       | nic0                      |    `10.131.10.1` | /24    | L3-01          |
+|             | nic3                      |            TRUNK |        | L3-01          |
+|             | machine des VLANs Trusted |   `10.128.ID.xx` | /24    |                |
+| ----------- | ------------------------- |  --------------- | ------ | ------------   |
+| HP-02       | eno0                      |    `10.131.10.2` | /24    | L3-01          |
+|             | eno3                      |            TRUNK |        | FW-01          |
+|             | machine des VLANs Trusted |   `10.128.ID.xx` | /24    |                |
+|             | Default Gateway           |   `10.128.0.254` |        |                |
 
 ---
 
@@ -115,7 +121,7 @@ Il n'y a pas de vlan dans la DMZ, c'est un seul subnet (*C'est la faute a Mathé
 
 <img width="1185,5" height="748,5" alt="image" src="https://github.com/user-attachments/assets/50681a63-e865-41ad-a615-f871e2c933ad" />
 
-### Explication des flux 
+### Explication des flux
 
 **JAUNE**
 | Nom du Flux | Source (IP : Port) | Traversée (NAT ?) | Destination (IP : Port) | Protocole | Justification Technique |
