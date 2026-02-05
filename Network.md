@@ -108,3 +108,56 @@ Il n'y a pas de vlan dans la DMZ, c'est un seul subnet (*C'est la faute a Mathé
 |             | eno3                      | TRUNK            |        | FW-01          |
 |             | machine des VLANs Trusted | `10.128.ID.xx`   | /24    |                |
 |             | Default Gateway           | `10.128.0.254`   |        |                |
+
+---
+
+## Diagramme de flux
+
+<img width="1185,5" height="648,5" alt="image" src="https://github.com/user-attachments/assets/50681a63-e865-41ad-a615-f871e2c933ad" />
+
+### Explication des flux 
+
+**JAUNE**
+| Nom du Flux | Source (IP : Port) | Traversée (NAT ?) | Destination (IP : Port) | Protocole | Justification Technique |
+|---|---|---|---|---|---|
+| Monitoring Hyperviseurs | 10.128.20.x(ZB-01 Zabbix) | / | 10.128.10.11 / .12(AD-02) | SNMP(UDP 161) | Le serveur de supervision Zabbix (Trusted Zone) collecte les métriques de performance directement sur les active directory (Zone dédiée). |
+
+**ROSE CLAIR**
+| Nom du Flux | Source (IP : Port) | Traversée (NAT ?) | Destination (IP : Port) | Protocole | Justification Technique |
+|---|---|---|---|---|---|
+| Administration (Accès Jump SSH) | 10.128.120.x(VLAN Admin) | /(Routage Inter-Zone) | 10.128.20.x : 22(Jump Servers JP-01/02) | SSH(TCP 22) | Les administrateurs réseau se connectent depuis leur VLAN vers les serveurs de rebond (Bastion) via les switchs (L2/L3) et le pare-feu pour gérer l'infrastructure de manière sécurisée. |
+
+**BLEU FONCÉ**
+| Nom du Flux | Source (IP : Port) | Traversée (NAT ?) | Destination (IP : Port) | Protocole | Justification Technique |
+|---|---|---|---|---|---|
+| Accès Fichiers Partagés (SMB) | 10.128.100.x(VLAN Users/Market) | / | 10.128.20.11 : 445(AD-01/02 Trusted) | SMB(TCP 445) | Les utilisateurs accèdent aux dossiers partagés hébergés directement sur les contrôleurs de domaine. Les droits d'accès sont contrôlés par l'AD. |
+
+**ORANGE**
+| Nom du Flux | Source (IP : Port) | Traversée (NAT ?) | Destination (IP : Port) | Protocole | Justification Technique |
+|---|---|---|---|---|---|
+| Accès Métier (Formateurs vers BDD) | 10.128.130.x(VLAN Formateur) | / | 10.128.30.1 : 443(RP-01 / Web) | HTTPS(+ SQL backend) | Les formateurs accèdent à l'application web. En arrière-plan, le serveur Web interroge la base de données (DB-E) pour afficher les données de formation. |
+
+**ROUGE**
+| Nom du Flux | Source (IP : Port) | Traversée (NAT ?) | Destination (IP : Port) | Protocole | Justification Technique |
+|---|---|---|---|---|---|
+| Navigation Web Users (Via Proxy) | VLANs Users(10.128.100.x - 150.x) | Non-Transparente(Proxy Explicite) | 10.128.30.11 : 3128(PROXY-01 / Squid) | TCP 3128(Squid) | Tout le trafic Internet sortant des utilisateurs est intercepté par le Proxy Squid en DMZ pour le filtrage des URL et la sécurité. |
+
+**CYAN**
+| Nom du Flux | Source (IP : Port) | Traversée (NAT ?) | Destination (IP : Port) | Protocole | Justification Technique |
+|---|---|---|---|---|---|
+| Collecte Logs/Metrics (Scraping) | 10.128.20.21 (GF-01 / Alloy) | / | 10.128.30.10 : 12345(WEB-01 / Agent) | HTTP(TCP) | Le serveur Alloy central (GF-01) initie la connexion vers l'agent du serveur Web pour récupérer (scraper) les logs et métriques. |
+
+**VERT**
+| Nom du Flux | Source (IP : Port) | Traversée (NAT ?) | Destination (IP : Port) | Protocole | Justification Technique |
+|---|---|---|---|---|---|
+| Accès Client E-Commerce | Internet : Publique | DNAT(Port Forwarding) | 10.128.30.1 : 443(RP-01 Reverse Proxy) | HTTPS(Chiffré) | Le pare-feu redirige les clients externes vers le Reverse Proxy. Le serveur Web réel reste masqué et protégé en DMZ. |
+
+**VIOLET**
+| Nom du Flux | Source (IP : Port) | Traversée (NAT ?) | Destination (IP : Port) | Protocole | Justification Technique |
+|---|---|---|---|---|---|
+| Réplication AD (Unidirectionnelle) | 10.128.20.11 / .12(AD-01/02 Trusted) | / | 10.128.30.41 : 135/389(RODC DMZ) | RPC / LDAP | Les contrôleurs principaux poussent les mises à jour vers le RODC (Read-Only) en DMZ. Le flux est initié depuis la zone de confiance vers la DMZ. |
+
+**ROSE (Foncé)**
+| Nom du Flux | Source (IP : Port) | Traversée (NAT ?) | Destination (IP : Port) | Protocole | Justification Technique |
+|---|---|---|---|---|---|
+| Gestion Hyperviseurs (Via Bastion) | 10.128.20.x (Jump Servers JP-01) | / (Routage Inter-Zone) | 10.128.10.x : 443(Hyperviseurs) | HTTPS(Web UI) | Une fois connecté au Jump Server, l'administrateur ouvre un navigateur web sur le serveur de rebond pour accéder à l'interface de gestion (GUI) des hyperviseurs physiques. |
