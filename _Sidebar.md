@@ -5,6 +5,7 @@
 - [Rapport d'activité jour 2](RapportActiJour2)
 - [Rapport d'activité jour 3](RapportActiJour3)
 - [Rapport d'activité jour 4](RapportActiJour4)
+- [Rapport final](Rapport_final)
 
 ## 🦖 Web
 - [1. Tech Stack](Web_TechStack)
