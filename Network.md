@@ -132,7 +132,7 @@ Cette topologie représente le déploiement physique de l'infrastructure réseau
 
 ## Diagramme de flux
 
-<img width="1305,5" height="724" alt="image" src="https://github.com/user-attachments/assets/2de203c8-d894-48fa-9306-3ed32a2c30e3" />
+<img width="1305,5" height="824" alt="image" src="https://github.com/user-attachments/assets/2de203c8-d894-48fa-9306-3ed32a2c30e3" />
 
 ### Explication des flux
 
