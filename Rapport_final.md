@@ -27,7 +27,7 @@ L'infrastructure utilise le domaine interne `bardelingo.lab` et externe `bardeli
 
 ### Topologie physique
 
-<img width="1051" height="577" alt="TopologiePhysique" src="topoPhysique.png" />
+<img width="763" height="502" alt="topoPhysique" src="https://github.com/user-attachments/assets/6f87a8d9-0717-45eb-9814-0b3e30b857ec" />
 
 ### 3.2 Adressage et Routage
 
@@ -51,27 +51,27 @@ Voici les différentes règles du firewall externe des différentes interfaces :
 
 DMZ externe :
 
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw_dmz_ext.png" />
+<img width="1573" height="526" alt="fw_dmz_ext" src="https://github.com/user-attachments/assets/0fc02a54-042c-4258-9dde-8b8d6021aa85" />
 
 DMZ interne :
 
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw_dmz_int.png" />
+<img width="1573" height="526" alt="fw_dmz_int" src="https://github.com/user-attachments/assets/f67386ce-8b43-4a66-b5bc-d6c303cdb591" />
 
 WAN :
 
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw_wan.png" />
+<img width="1573" height="526" alt="fw_wan" src="https://github.com/user-attachments/assets/0f436d8c-823c-4b83-bcd9-b2ed3f6739d9" />
 
 LAN :
 
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw_lan.png" />
+<img width="1573" height="526" alt="fw_lan" src="https://github.com/user-attachments/assets/1ea279f4-99b9-4752-9ace-4204e11fe1c1" />
 
 IPSEC :
 
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw_ipsec.png" />
+<img width="1565" height="362" alt="fw_ipsec" src="https://github.com/user-attachments/assets/0c8394b7-cde1-4fa7-9fca-8c1a876fad16" />
 
 OPENVPN_SERVER :
 
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw_openvpn.png" />
+<img width="1565" height="362" alt="fw_openvpn" src="https://github.com/user-attachments/assets/d907733f-267c-408b-8a85-c353e8f82e6f" />
 
 ### 4.2 Firewall interne
 
@@ -81,23 +81,22 @@ Voici les différentes règles du firewall interne des différentes interfaces :
 
 JUMP :
 
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw_jump.png" />
+<img width="1567" height="549" alt="fw_jump" src="https://github.com/user-attachments/assets/b73dcf50-c315-4962-8836-1cdf48949464" />
 
 LAN :
 
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw_int_lan.png" />
+<img width="1574" height="327" alt="fw_int_lan" src="https://github.com/user-attachments/assets/9a782f6a-fc1a-46cf-a015-a94099ea5755" />
 
 MONITORING :
 
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw_monit.png" />
+<img width="1574" height="327" alt="fw_monit" src="https://github.com/user-attachments/assets/fa9421db-9796-4307-97b1-4c136646c194" />
 
 SERVER :
-
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw_serv.png" />
+<img width="1574" height="327" alt="fw_serv" src="https://github.com/user-attachments/assets/37067b6b-bc6d-45ec-9502-247d8a76d3d6" />
 
 WAN :
 
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw-int_wan.png" />
+<img width="1574" height="475" alt="fw-int_wan" src="https://github.com/user-attachments/assets/7353aad6-8fd3-4067-89bc-109c64e92fb5" />
 
 
 ### 5.1 OpenVPN
@@ -106,11 +105,11 @@ Au début, on avait un seul certificat qui posait problème quand on voulait se 
 
 Paramètres de configuration pour le tunnel :
 
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/vpn_config1.png" />
+<img width="902" height="795" alt="vpn_config1" src="https://github.com/user-attachments/assets/4674adb5-2364-45ac-95d8-1c410f156c00" />
 
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/vpn_config2.png" />
+<img width="904" height="797" alt="vpn_config2" src="https://github.com/user-attachments/assets/c523e9f1-2787-4419-97da-0d770b6f6d17" />
 
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/vpn_config3.png" />
+<img width="892" height="799" alt="vpn_config3" src="https://github.com/user-attachments/assets/db084046-03c7-4b20-8dd4-05486b55729b" />
 
 On a rencontré un problème avec notre vpn au début car l'ip interne de la nat static pour le vpn n'était pas la bonne.
 
@@ -122,17 +121,17 @@ La phase 1 et 2 sont up mais on a rencontré plusieurs problèmes. Au début, on
 
 Paramètres de configuration pour la connection :
 
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/ipsec_connections1.png" />
+<img width="1567" height="798" alt="ipsec_connections1" src="https://github.com/user-attachments/assets/6617f0c3-3131-4741-87aa-d84da80a1b80" />
 
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/ipsec_connections2.png" />
+<img width="1561" height="639" alt="ipsec_connections2" src="https://github.com/user-attachments/assets/ae6b815f-2dfc-4e72-a3e3-c83207649a83" />
 
 Paramètres pour l'authentification local, remote et de l'enfant :
 
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/local_authentification.png" />
+<img width="898" height="454" alt="local_authentification" src="https://github.com/user-attachments/assets/765e8de0-20f3-485d-81cf-203907315ee6" />
 
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/remote_authentification.png" />
+<img width="898" height="454" alt="remote_authentification" src="https://github.com/user-attachments/assets/1dc54805-78a6-4060-9361-8be13a0f412b" />
 
-<img width="1051" height="577" alt="TopologiePhysique" src="Images/children.png" />
+<img width="899" height="776" alt="children" src="https://github.com/user-attachments/assets/eee47375-c8b7-4dc7-9cc9-e585640ada13" />
 
 ---
 
