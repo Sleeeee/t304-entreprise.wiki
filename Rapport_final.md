@@ -37,13 +37,17 @@ L'infrastructure utilise le domaine interne `bardelingo.lab` et externe `bardeli
 
 ---
 
-## 4. Firewall et VPN
+## 4. Firewall
 
-### 4.1 OPNsense + règles
+### 4.1 OPNsense
 
 La plus grosse problématique que l'on est rencontré avec le firewall est la découverte de celui-ci. On a perdu du temps à essayer de le prendre en main, ses différentes interfaces et fonctionnalités.
 
-Voici les différentes règles firewall des différentes interfaces :
+### 4.2 Firewall externe
+
+Pour ce firewall, on a pas rencontré de problème pour le configurer.
+
+Voici les différentes règles du firewall externe des différentes interfaces :
 
 DMZ externe :
 
@@ -57,7 +61,48 @@ WAN :
 
 <img width="1051" height="577" alt="TopologiePhysique" src="Images/fw_wan.png" />
 
-### 4.2 OpenVPN
+LAN :
+
+<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw_lan.png" />
+
+IPSEC :
+
+<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw_ipsec.png" />
+
+OPENVPN_SERVER :
+
+<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw_openvpn.png" />
+
+### 4.2 Firewall interne
+
+Le gros problème qu'on a eu avec ce firewall interne était qu'on avait oublié de rajouter une route dans le firewall externe.
+
+Voici les différentes règles du firewall interne des différentes interfaces :
+
+JUMP :
+
+<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw_jump.png" />
+
+LAN :
+
+<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw_int_lan.png" />
+
+MONITORING :
+
+<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw_monit.png" />
+
+SERVER :
+
+<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw_serv.png" />
+
+WAN :
+
+<img width="1051" height="577" alt="TopologiePhysique" src="Images/fw-int_wan.png" />
+
+
+### 5.1 OpenVPN
+
+Au début, on avait un seul certificat qui posait problème quand on voulait se connecter à plusieurs. Soit la bande passante était limitée soit on se faisait déconnecter très souvent. Maintenant, chaque membre du groupe qui en a besoin possède son propre certificat ce qui a réglé nos problèmes de VPN.
 
 Paramètres de configuration pour le tunnel :
 
@@ -67,22 +112,33 @@ Paramètres de configuration pour le tunnel :
 
 <img width="1051" height="577" alt="TopologiePhysique" src="Images/vpn_config3.png" />
 
-L'ip interne de la nat static pour le vpn qui n'était pas la bonne.
-
+On a rencontré un problème avec notre vpn au début car l'ip interne de la nat static pour le vpn n'était pas la bonne.
 
     ip nat inside source static udp 10.255.255.253 1194 interface f0/0 1194
     
-### 4.3 IPSEC 
+### 5.2 IPSEC 
+
+La phase 1 et 2 sont up mais on a rencontré plusieurs problèmes. Au début, on arrivait à accéder au management mais on ne pouvait faire que des ping et le SSL était bloqué. Maintenant, on n'arrive plus à accéder au management, seul la phase 1 et 2 sont toujours up.
+
+Paramètres de configuration pour la connection :
 
 <img width="1051" height="577" alt="TopologiePhysique" src="Images/ipsec_connections1.png" />
 
+<img width="1051" height="577" alt="TopologiePhysique" src="Images/ipsec_connections2.png" />
 
+Paramètres pour l'authentification local, remote et de l'enfant :
+
+<img width="1051" height="577" alt="TopologiePhysique" src="Images/local_authentification.png" />
+
+<img width="1051" height="577" alt="TopologiePhysique" src="Images/remote_authentification.png" />
+
+<img width="1051" height="577" alt="TopologiePhysique" src="Images/children.png" />
 
 ---
 
-## 5. Sécurité et Défense en Profondeur
+## 6. Sécurité et Défense en Profondeur
 
-### 5.1 Sécurité de la Couche 2 (Switching)
+### 6.1 Sécurité de la Couche 2 (Switching)
 
 Pour protéger le réseau contre les attaques locales (ARP Spoofing, MITM, VLAN Hopping), sept mécanismes de sécurité ont été implémentés sur les switches d'accès (L2-01, L2-02) :
 
@@ -96,7 +152,7 @@ Pour protéger le réseau contre les attaques locales (ARP Spoofing, MITM, VLAN 
 | **VLAN Natif (999)** | Isolation du trafic non tagué dans un VLAN "poubelle" non routé. |
 | **CDP Disable** | Masque les informations sensibles du matériel Cisco sur les ports utilisateurs. |
 
-### 5.2 Sécurité Périmétrique et Flux
+### 6.2 Sécurité Périmétrique et Flux
 
 * **Proxy Web :** Tout le trafic HTTP/HTTPS utilisateur passe par un Proxy Squid explicite (`10.128.30.11`) situé en DMZ.
 * **Bastion (Jump Server) :** L'administration des serveurs se fait exclusivement via SSH vers les serveurs de rebond (VLAN 40).
@@ -104,27 +160,27 @@ Pour protéger le réseau contre les attaques locales (ARP Spoofing, MITM, VLAN 
 
 ---
 
-## 6. Infrastructure Système & Virtualisation
+## 7. Infrastructure Système & Virtualisation
 
-### 6.1 Virtualisation (Proxmox)
+### 7.1 Virtualisation (Proxmox)
 
 Le cluster est constitué de deux nœuds physiques (HP-01 et HP-02).
 
 * **Incident J2 :** Suite à une défaillance critique du cluster, une réinstallation complète des hyperviseurs Proxmox VE a été effectuée lors de la deuxième journée.
-* **État final :** Le cluster est opérationnel et héberge l'ensemble des VMs de service et d'administration.
+* **État final :** Suite aux conseils de Monsieur Schalkwijk, nous avons décidé de ne plus faire de cluster vu que l'on utilise que deux hyperviseurs.
 
-### 6.2 Services Déployés
+### 7.2 Services Déployés
 
 * **Active Directory :** Contrôleurs de domaine (AD-01/02) en zone Trusted avec un RODC (Read-Only Domain Controller) en DMZ pour la résolution DNS sécurisée.
 * **Monitoring :** Stack de supervision incluant Zabbix et Grafana, collectant les métriques via SNMP et agents.
 
 ---
 
-## 7. Stack Applicative (SaaS "Bard & Lingo")
+## 8. Stack Applicative (SaaS "Bard & Lingo")
 
 L'application d'apprentissage repose sur une architecture "Monolithe Moderne" favorisant la performance et la maintenance.
 
-### 7.1 Technologies Clés
+### 8.1 Technologies Clés
 
 * **Backend :** **Laravel 11** (PHP), choisi pour sa maturité et ses fonctionnalités intégrées (Auth, ORM, Queues).
 * **Frontend :** **React** + **Vite**, couplé à **Inertia.js** pour éviter la complexité d'une API REST séparée tout en gardant une expérience SPA.
@@ -132,13 +188,13 @@ L'application d'apprentissage repose sur une architecture "Monolithe Moderne" fa
 * **Temps Réel :** **Laravel Reverb** (WebSockets) pour les fonctionnalités interactives (Leaderboards, notifications).
 * **UI/UX :** Tailwind CSS et composants **shadcn/ui**.
 
-### 7.2 Modélisation des Données
+### 8.2 Modélisation des Données
 
 Le schéma de base de données gère les entités complexes liées à l'apprentissage : Utilisateurs, Cours, Modules, Leçons, Exercices et Progression (Tracking).
 
 ---
 
-## 8. Chronologie du Projet
+## 9. Chronologie du Projet
 
 | Jour | Réalisations Majeures |
 | --- | --- |
@@ -149,6 +205,6 @@ Le schéma de base de données gère les entités complexes liées à l'apprenti
 
 ---
 
-## 9. Conclusion
+## 10. Conclusion
 
 Le projet "Bard & Lingo" a permis de mettre en œuvre une infrastructure résiliente et sécurisée. Malgré l'incident majeur sur la couche de virtualisation au Jour 2, l'équipe a su réagir pour livrer une architecture fonctionnelle respectant les exigences de segmentation, de sécurité (L2/L3) et de services applicatifs modernes.
