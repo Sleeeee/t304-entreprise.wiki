@@ -1,6 +1,6 @@
 # 📚 Documentation du projet
 
-- [HOME](home)
+- [Charte](Charte)
 - [Rapport d'activité jour 1](RapportActiJour1)
 - [Rapport d'activité jour 2](RapportActiJour2)
 - [Rapport d'activité jour 3](RapportActiJour3)
