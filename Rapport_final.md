@@ -8,7 +8,7 @@ Ce document synthétise les travaux réalisés lors de la semaine de projet du 0
 
 ## 2. Organisation et Gestion de Projet
 
-Le groupe a été structuré avec des rôles définis pour assurer la couverture de tous les aspects techniques et organisationnels : cf. à la [charte](Charte.md)
+Le groupe a été structuré avec des rôles définis pour assurer la couverture de tous les aspects techniques et organisationnels : cf. à la [charte](https://github.com/Sleeeee/t304-entreprise/wiki/Charte)
 
 ## 3. Architecture Réseau
 
