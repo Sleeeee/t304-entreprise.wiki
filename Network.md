@@ -119,7 +119,7 @@ Il n'y a pas de vlan dans la DMZ, c'est un seul subnet (_C'est la faute a Mathé
 
 ## Diagramme de flux
 
-<img width="1185,5" height="748,5" alt="image" src="https://github.com/user-attachments/assets/50681a63-e865-41ad-a615-f871e2c933ad" />
+<img width="1305,5" height="824" alt="image" src="https://github.com/user-attachments/assets/2de203c8-d894-48fa-9306-3ed32a2c30e3" />
 
 ### Explication des flux
 
