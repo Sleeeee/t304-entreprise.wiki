@@ -35,7 +35,8 @@ L'infrastructure utilise le domaine interne `bardelingo.lab` et externe `bardeli
 * **Routage Interne :** Assuré par le Switch L3 (L3-01) qui gère le routage inter-VLAN et l'accès vers le Firewall (FW-01).
 * **VPN Site-to-Site :** Déploiement d'OpenVPN pour interconnecter les sites et permettre l'accès distant sécurisé.
 
-Pour voir la table d'adressage, voir la [Topologie](Network.md)
+Pour voir la table d'adressage, voir la [Topologie](https://github.com/Sleeeee/t304-entreprise/wiki/Network)
+
 ---
 
 ## 4. Firewall
